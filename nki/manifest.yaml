@@ -167,9 +167,9 @@ jobs:
         max: 512
         seeded: 2026-11-04 sea-vc 6781c5baa144
   gather-hw-N256D64K128-all-nopre:
-    expected: unknown-ok
-    tier: hard
-    time: 348.59
+    expected: sat
+    tier: quick
+    time: 56.74
     harness-expected: sat
     tags: [mutant]
     premise-class: B
@@ -178,7 +178,7 @@ jobs:
       copied-from: nki/hw-N256D64K128-all/nopre.mlir
       generator: run_gather.py --claim all
     sha256: d5a34524f81d57461ae670e1bb00a07e265334c672ade4584f7990f604124def
-    established: replay-mismatch
+    established: sat
   gather-hw-N4D3K2-all-good:
     expected: unsat
     tier: smoke
