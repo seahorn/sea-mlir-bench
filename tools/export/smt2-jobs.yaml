@@ -1,0 +1,115 @@
+# The jobs that export_smt2.py writes as SMT-LIB files.
+#
+# families: license and source as written into each file; `overrides` replaces
+#   them for the jobs whose name matches the regex.
+# jobs: per family, names of its manifest.yaml.
+# start-here: a small subset with heavy sharing or nested sums.
+# status: jobs whose manifest says `unknown-ok` (not solved within the limits
+#   when established) but whose query z3 and Bitwuzla have answered since.
+families:
+  vcc:
+    source: aws-c-common proof harnesses (https://github.com/seahorn/verify-c-common, https://github.com/awslabs/aws-c-common)
+    license: Apache-2.0
+  firedancer:
+    source: Firedancer (https://github.com/firedancer-io/firedancer)
+    license: Apache-2.0
+    overrides:
+    - jobs: ^hpack-
+      source: Firedancer (https://github.com/firedancer-io/firedancer), with the Huffman decoder of nghttp2
+      license: Apache-2.0 AND MIT
+  stellar:
+    source: C ports of stellar-core components (https://github.com/stellar/stellar-core)
+    license: Apache-2.0
+  nki:
+    source: NKI kernels (https://github.com/aws-neuron/nki-library)
+    license: Apache-2.0
+  crafted:
+    source: array benchmarks adapted from SV-COMP tasks (https://github.com/seahorn/sea-mlir-bench)
+    license: Apache-2.0
+jobs:
+  vcc:
+  - hash_table_eq
+  - hash_table_foreach
+  - hash_table_remove
+  - ring_buffer_acquire_up_to2
+  - ring_buffer_buf_belongs_to_pool2
+  - ring_buffer_release2
+  firedancer:
+  - h2fc-blowup-tx-proof-overlay
+  - h2fc-blowup-tx-reach-ring
+  - h2fc-blowup-tx-reach-ring-off0
+  - h2fc-refill-stream-proof
+  - h2fc-settings-proof
+  - h2fc-tx-proof
+  - h2fc-tx-reach1
+  - hpack-huff-fill-mut-extra
+  - hpack-huff-fill-proof
+  - hpack-rd-proof
+  - hpack-skip-proof
+  - step-claims-frag
+  - step-inv-cancel
+  - step-revert-071c0006
+  - step-vs-frag
+  - txn-mut-maxacct
+  - txn-mut-writable-strict
+  - txn-pf-legacy-mut-alt-empty-w34
+  - txn-pf-legacy-mut-read
+  - txn-pf-legacy-mut-writable-ns
+  - txn-pf-legacy-spec
+  - txn-pf-v1-reach
+  - txn-pf-v1-reach-acct
+  - txn-pf-v1-spec
+  stellar:
+  - conf-contract-K3
+  - conf-exact-no-collision-K3
+  - part-contract-K4
+  - part-inb-dead-unroll
+  - part-pmut1-no-fastpath-K4
+  - part-pmut2-no-bin-restore-K4
+  - scope-mut1-read-moved-K3
+  - scope-mut2-modify-inactive-K3
+  - scope-mut3-adoptfrom-nomark-K3
+  - scope-mut4-assign-noreset-K3
+  nki:
+  - gather-hw-N256D64K128-all-good
+  - sweep-scatter-N2-D5-K3-pmax2-fmax1-good
+  - sweep-scatter-N2-D5-K4-pmax2-fmax1-good
+  - sweep-scatter-N2-D5-K4-pmax2-fmax1-mut-src-k0
+  - sweep-scatter-N2-D5-K4-pmax2-fmax1-nopre-range
+  - sweep-scatter-N4-D2-K4-pmax2-fmax1-good
+  - sweep-scatter-N4-D5-K2-pmax2-fmax1-good
+  - sweep-scatter-N4-D5-K2-pmax2-fmax1-mut-store-d0
+  - sweep-scatter-N4-D5-K2-pmax2-fmax1-nopre-unique
+  - sweep-scatter-N4-D5-K3-pmax2-fmax1-mut-drop-existing
+  - sweep-scatter-N4-D5-K3-pmax2-fmax1-mut-store-d0
+  - widthof-blowup-dyn-add-M4H4-good
+  - widthof-blowup-dyn-add-M4H4-nopre
+  - widthof-blowup-scatter-K4-int8
+  crafted:
+  - bAnd
+  - bAnd2
+  - bAnd_s10
+  - bAnd_s20
+  - bAnd_s30
+  - bAnd_s40
+  - bAnd_s50
+  - bAnd_s60
+  - bAnd_s70
+  - bAnd_s80
+  - bAnd_s90
+  - bAnd_s100
+start-here:
+- vcc/hash_table_eq
+- vcc/ring_buffer_acquire_up_to2
+- vcc/ring_buffer_release2
+- firedancer/txn-mut-writable-strict
+- firedancer/txn-mut-maxacct
+- firedancer/txn-pf-v1-reach
+- firedancer/txn-pf-v1-reach-acct
+- firedancer/txn-pf-v1-spec
+- firedancer/h2fc-tx-proof
+- stellar/part-inb-dead-unroll
+status:
+  firedancer/h2fc-blowup-tx-reach-ring: sat
+  firedancer/h2fc-blowup-tx-reach-ring-off0: sat
+  nki/widthof-blowup-dyn-add-M4H4-nopre: sat

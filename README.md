@@ -12,7 +12,8 @@ do not ship with it) and are connected to a sea-mlir checkout on demand.
                                per-job sea-vc args, export provenance
     <family>/PROVENANCE.md     where the jobs come from, how they were made
     <family>/harness/          harness sources (application families)
-    tools/export/              the scripts that exported the application families
+    tools/export/              the scripts that exported the application families,
+                               and the SMT-LIB export
 
 | family | jobs | source | license |
 |---|---|---|---|
@@ -88,6 +89,43 @@ just bench-gate quick       # quick gate (smoke + quick jobs)
 
 Gate records are committed in sea-mlir under `bench/gates/`. See
 sea-mlir's `docs/Benchmarks.md` and `python3 utils/bench.py --agent`.
+
+## SMT-LIB files
+
+The queries of a selection of the jobs are also available as SMT-LIB files, for
+work on bit-vector solvers and rewriting; no sea-mlir tool is needed to use
+them. Each file is one `(check-sat)` in standard SMT-LIB, logic QF_BV, with the
+expected answer, license, source project, sea-mlir version and arguments as
+`set-info`. There are two variants: `simplified/`, the query `sea-vc` gives to
+its solver, and `less-simplified/`, made with `--seam-simplify=0`, without its
+bit-vector and Boolean rules (the memory rules still run; a few jobs are left
+out for size).
+
+The files are not in the repository. They are attached to the
+[releases](https://github.com/seahorn/sea-mlir-bench/releases) named
+`smt2-<sea-mlir version>`, as `sea-mlir-bench-smt2-<sea-mlir version>.tar.gz`
+with a README and an `index.tsv` per variant.
+
+Start with these; they have heavy sharing or nested sums (`start-here` in the
+index):
+
+- `vcc/`: `hash_table_eq`, `ring_buffer_acquire_up_to2`, `ring_buffer_release2`
+- `firedancer/`: `txn-mut-writable-strict`, `txn-mut-maxacct`,
+  `txn-pf-v1-reach`, `txn-pf-v1-reach-acct`, `txn-pf-v1-spec`, `h2fc-tx-proof`
+- `stellar/`: `part-inb-dead-unroll`
+
+To make the files again (Linux, Python 3 with PyYAML, GNU tar), with the
+`sea-vc` of the release's version:
+
+```sh
+tools/export/pack_smt2.sh <sea-vc> <output directory>       # both variants and the archive
+tools/export/export_smt2.py --sea-vc <sea-vc> --out <dir>   # one variant; --help for the options
+tools/export/check_smt2.py <dir> --z3 <z3>                  # parse, compare the answers
+```
+
+`tools/export/smt2-jobs.yaml` is the list of the jobs. The files have the
+licenses of the jobs they are made from (next section); the archive carries the
+`LICENSE*`, `COPYING-stellar-core` and `NOTICE*` files of this repository.
 
 ## Licenses
 
